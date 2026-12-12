@@ -1,0 +1,874 @@
+{
+  "active": false,
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Site Config — EDIT ME",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Site Config — EDIT ME",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Site Config — EDIT ME": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Read Progress",
+            "type": "main"
+          },
+          {
+            "index": 0,
+            "node": "Read Existing URLs",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Progress": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Merge — Sheet Data",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Read Existing URLs": {
+      "main": [
+        [
+          {
+            "index": 1,
+            "node": "Merge — Sheet Data",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Merge — Sheet Data": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Build Page Queue",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Build Page Queue": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch List Page",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch List Page": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Extract Detail Links",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Format Error — List Page",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Extract Detail Links": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Collect & Normalize URLs",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Collect & Normalize URLs": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches — Detail Pages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Split In Batches — Detail Pages": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Wait — Polite Delay",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Compute Progress Update",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Wait — Polite Delay": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Fetch Detail Page",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Fetch Detail Page": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Extract Fields",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Format Error — Detail",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Extract Fields": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Normalize Row + Dedup",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Normalize Row + Dedup": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "IF — New Row?",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "IF — New Row?": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Append Row",
+            "type": "main"
+          }
+        ],
+        [
+          {
+            "index": 0,
+            "node": "Set — Skipped (Duplicate)",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Google Sheets — Append Row": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches — Detail Pages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Set — Skipped (Duplicate)": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches — Detail Pages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Format Error — Detail": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log Errors",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Google Sheets — Log Errors": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Split In Batches — Detail Pages",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Format Error — List Page": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Log List Errors",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Compute Progress Update": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Google Sheets — Update Progress",
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Google Sheets — Update Progress": {
+      "main": [
+        [
+          {
+            "index": 0,
+            "node": "Set — Run Summary",
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "name": "Web Data Extraction & Google Sheets Automation (Template)",
+  "nodes": [
+    {
+      "id": "manual-trigger",
+      "name": "Manual Trigger",
+      "parameters": {},
+      "position": [
+        240,
+        200
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1
+    },
+    {
+      "id": "schedule-trigger",
+      "name": "Schedule Trigger",
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 2 * * *"
+            }
+          ]
+        }
+      },
+      "position": [
+        240,
+        480
+      ],
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "site-config",
+      "name": "Site Config — EDIT ME",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// EDIT ME - replace the 4 EXAMPLE sites below with the real ones.\n// listUrlPattern: use {page} where the page number goes.\n// detailLinkSelector: CSS selector for the links to detail pages on a list page.\n// fields: the data to extract from each detail page (name + CSS selector).\n// maxListPagesPerRun / maxDetailPagesPerRun cap each run so it stays resumable.\n// delaySeconds: polite pause between requests (respect the site's access rules).\nconst sites = [\n  {\n    site: 'EXAMPLE - Site 1',\n    baseUrl: 'https://example.com',\n    listUrlPattern: 'https://example.com/category?page={page}',\n    detailLinkSelector: 'a.product-link',\n    fields: [\n      { name: 'title', selector: 'h1.product-title' },\n      { name: 'price', selector: '.price' },\n      { name: 'detail_1', selector: '.description' },\n      { name: 'detail_2', selector: '.meta' },\n    ],\n    sheetTab: 'Data',\n    maxListPagesPerRun: 5,\n    maxDetailPagesPerRun: 100,\n    delaySeconds: 2,\n  },\n  {\n    site: 'EXAMPLE - Site 2',\n    baseUrl: 'https://example.org',\n    listUrlPattern: 'https://example.org/list/{page}',\n    detailLinkSelector: 'a.item-title',\n    fields: [\n      { name: 'title', selector: 'h1' },\n      { name: 'price', selector: '.amount' },\n      { name: 'detail_1', selector: '.summary' },\n      { name: 'detail_2', selector: '.tags' },\n    ],\n    sheetTab: 'Data',\n    maxListPagesPerRun: 5,\n    maxDetailPagesPerRun: 100,\n    delaySeconds: 2,\n  },\n  {\n    site: 'EXAMPLE - Site 3',\n    baseUrl: 'https://example.net',\n    listUrlPattern: 'https://example.net/items?page={page}',\n    detailLinkSelector: '.listing a',\n    fields: [\n      { name: 'title', selector: 'h1' },\n      { name: 'price', selector: '.cost' },\n      { name: 'detail_1', selector: '.body' },\n      { name: 'detail_2', selector: '.info' },\n    ],\n    sheetTab: 'Data',\n    maxListPagesPerRun: 5,\n    maxDetailPagesPerRun: 100,\n    delaySeconds: 2,\n  },\n  {\n    site: 'EXAMPLE - Site 4',\n    baseUrl: 'https://example.io',\n    listUrlPattern: 'https://example.io/browse?p={page}',\n    detailLinkSelector: 'a.card-link',\n    fields: [\n      { name: 'title', selector: 'h1' },\n      { name: 'price', selector: '.price-tag' },\n      { name: 'detail_1', selector: '.excerpt' },\n      { name: 'detail_2', selector: '.category' },\n    ],\n    sheetTab: 'Data',\n    maxListPagesPerRun: 5,\n    maxDetailPagesPerRun: 100,\n    delaySeconds: 2,\n  },\n];\nreturn sites.map(s => ({ json: s }));\n"
+      },
+      "position": [
+        480,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "read-progress",
+      "name": "Read Progress",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Progress",
+        "options": {}
+      },
+      "position": [
+        720,
+        200
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "read-existing-urls",
+      "name": "Read Existing URLs",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "read",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Data",
+        "options": {}
+      },
+      "position": [
+        720,
+        480
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "merge-sheet-data",
+      "name": "Merge — Sheet Data",
+      "parameters": {
+        "mode": "append",
+        "options": {}
+      },
+      "position": [
+        960,
+        340
+      ],
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3
+    },
+    {
+      "id": "build-queue",
+      "name": "Build Page Queue",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Merge site configs + Progress sheet rows into this run's list-page queue.\n// Progress rows come from the Merge node (site + nextListPage). No progress\n// row for a site yet = start at page 1.\nconst items = $input.all().map(i => i.json);\nconst sites = items.filter(i => i.listUrlPattern);\nconst progress = items.filter(i => i.nextListPage !== undefined && !i.listUrlPattern);\nconst out = [];\nfor (const site of sites) {\n  const row = progress.find(r => (r.site || '') === site.site);\n  let nextPage = row ? Number(row.nextListPage) : 1;\n  if (!nextPage || nextPage < 1) nextPage = 1;\n  const pages = Math.min(site.maxListPagesPerRun || 5, 10);\n  for (let p = 0; p < pages; p++) {\n    const pageNo = nextPage + p;\n    out.push({ json: Object.assign({}, site, {\n      listPage: pageNo,\n      listUrl: site.listUrlPattern.replace('{page}', String(pageNo)),\n    }) });\n  }\n}\nreturn out;\n"
+      },
+      "position": [
+        1200,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "fetch-list-page",
+      "name": "Fetch List Page",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.listUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "FaizanScraperBot/1.0 (+https://faizanahsan.is-a.dev; polite crawler, 1 request per 2s)"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "onError": "continueErrorOutput"
+        }
+      },
+      "position": [
+        1440,
+        340
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "extract-detail-links",
+      "name": "Extract Detail Links",
+      "parameters": {
+        "operation": "extractHtml",
+        "sourceData": "html",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "detailUrl",
+              "cssSelector": "={{ $json.detailLinkSelector }}",
+              "returnValue": "attribute",
+              "attribute": "href"
+            }
+          ]
+        }
+      },
+      "position": [
+        1680,
+        340
+      ],
+      "type": "n8n-nodes-base.htmlExtract",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "collect-urls",
+      "name": "Collect & Normalize URLs",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Turn extracted link hrefs into absolute, de-duplicated detail-page URLs.\n// Caps detail pages per site per run (maxDetailPagesPerRun) so a run stays small.\nconst seen = new Set();\nconst perSite = {};\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const links = j.detailUrl;\n  const arr = Array.isArray(links) ? links : (links ? [links] : []);\n  for (const href of arr) {\n    if (!href) continue;\n    perSite[j.site] = perSite[j.site] || 0;\n    if (perSite[j.site] >= (j.maxDetailPagesPerRun || 100)) continue;\n    let url = String(href).trim();\n    if (!/^https?:\\/\\//i.test(url)) {\n      url = j.baseUrl.replace(/\\/$/, '') + '/' + url.replace(/^\\//, '');\n    }\n    if (seen.has(url)) continue;\n    seen.add(url);\n    perSite[j.site]++;\n    const copy = Object.assign({}, j);\n    delete copy.detailUrl;\n    copy.detailUrl = url;\n    out.push({ json: copy });\n  }\n}\nreturn out;\n"
+      },
+      "position": [
+        1920,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "split-batches",
+      "name": "Split In Batches — Detail Pages",
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "position": [
+        2160,
+        340
+      ],
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3
+    },
+    {
+      "id": "wait-delay",
+      "name": "Wait — Polite Delay",
+      "parameters": {
+        "amount": 2,
+        "unit": "seconds"
+      },
+      "position": [
+        2400,
+        340
+      ],
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1
+    },
+    {
+      "id": "fetch-detail-page",
+      "name": "Fetch Detail Page",
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $json.detailUrl }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "User-Agent",
+              "value": "FaizanScraperBot/1.0 (+https://faizanahsan.is-a.dev; polite crawler, 1 request per 2s)"
+            },
+            {
+              "name": "Accept",
+              "value": "text/html,application/xhtml+xml"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000,
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          },
+          "onError": "continueErrorOutput"
+        }
+      },
+      "position": [
+        2640,
+        340
+      ],
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2
+    },
+    {
+      "id": "extract-fields",
+      "name": "Extract Fields",
+      "parameters": {
+        "operation": "extractHtml",
+        "sourceData": "html",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "field_1",
+              "cssSelector": "={{ $json.fields[0].selector }}",
+              "returnValue": "text"
+            },
+            {
+              "key": "field_2",
+              "cssSelector": "={{ $json.fields[1].selector }}",
+              "returnValue": "text"
+            },
+            {
+              "key": "field_3",
+              "cssSelector": "={{ $json.fields[2].selector }}",
+              "returnValue": "text"
+            },
+            {
+              "key": "field_4",
+              "cssSelector": "={{ $json.fields[3].selector }}",
+              "returnValue": "text"
+            }
+          ]
+        }
+      },
+      "position": [
+        2880,
+        340
+      ],
+      "type": "n8n-nodes-base.htmlExtract",
+      "typeVersion": 1.2
+    },
+    {
+      "id": "normalize-row",
+      "name": "Normalize Row + Dedup",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Map extracted fields onto the sheet row schema and check for duplicates\n// against the URLs already in the Data sheet (read at the start of the run).\n// isNew = 1 means \"not in the sheet yet\" (append it); 0 means skip it.\nconst known = new Set($('Read Existing URLs').all().map(i => i.json.url).filter(Boolean));\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const url = j.detailUrl || '';\n  const row = {\n    site: j.site || '',\n    url: url,\n    title: j.field_1 || '',\n    price: j.field_2 || '',\n    detail_1: j.field_3 || '',\n    detail_2: j.field_4 || '',\n    scrapedAt: new Date().toISOString(),\n  };\n  row.isNew = (url && !known.has(url)) ? 1 : 0;\n  out.push({ json: Object.assign({}, j, row) });\n}\nreturn out;\n"
+      },
+      "position": [
+        3120,
+        340
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "if-new-row",
+      "name": "IF — New Row?",
+      "parameters": {
+        "combinator": "and",
+        "conditions": [
+          {
+            "id": "c-is-new",
+            "leftValue": "={{ $json.isNew }}",
+            "operator": {
+              "operation": "equals",
+              "type": "number"
+            },
+            "rightValue": 1
+          }
+        ],
+        "options": {
+          "caseSensitive": true,
+          "leftValue": "",
+          "typeValidation": "loose"
+        }
+      },
+      "position": [
+        3360,
+        340
+      ],
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2
+    },
+    {
+      "id": "sheets-append",
+      "name": "Google Sheets — Append Row",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Data",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        3600,
+        200
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "set-skipped",
+      "name": "Set — Skipped (Duplicate)",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-status",
+              "name": "status",
+              "type": "string",
+              "value": "duplicate — skipped"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        3600,
+        480
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "format-error",
+      "name": "Format Error — Detail",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Turn a failed request into one clean error row for the Errors sheet.\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const err = j.error || {};\n  out.push({ json: {\n    site: j.site || '',\n    url: j.detailUrl || j.listUrl || '',\n    error: err.message || err.code || 'request failed',\n    failedAt: new Date().toISOString(),\n  }});\n}\nreturn out;\n"
+      },
+      "position": [
+        2640,
+        560
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "sheets-log-errors",
+      "name": "Google Sheets — Log Errors",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Errors",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        2880,
+        560
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "format-error-list",
+      "name": "Format Error — List Page",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// Turn a failed request into one clean error row for the Errors sheet.\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const err = j.error || {};\n  out.push({ json: {\n    site: j.site || '',\n    url: j.detailUrl || j.listUrl || '',\n    error: err.message || err.code || 'request failed',\n    failedAt: new Date().toISOString(),\n  }});\n}\nreturn out;\n"
+      },
+      "position": [
+        1440,
+        560
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "sheets-log-errors-list",
+      "name": "Google Sheets — Log List Errors",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Errors",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [],
+          "schema": []
+        }
+      },
+      "position": [
+        1680,
+        560
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "compute-progress",
+      "name": "Compute Progress Update",
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "// After the batch loop finishes, work out the next list page per site\n// (last queued page + 1) and write it back to the Progress sheet so the\n// next run resumes where this one stopped.\nconst sites = $('Site Config — EDIT ME').all().map(i => i.json);\nconst queue = $('Build Page Queue').all().map(i => i.json);\nconst out = [];\nfor (const site of sites) {\n  const pages = queue.filter(q => q.site === site.site).map(q => q.listPage);\n  const lastPage = pages.length ? Math.max.apply(null, pages) : 0;\n  out.push({ json: {\n    site: site.site,\n    nextListPage: lastPage + 1,\n    lastRunAt: new Date().toISOString(),\n    status: 'ok',\n  }});\n}\nreturn out;\n"
+      },
+      "position": [
+        2160,
+        620
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2
+    },
+    {
+      "id": "sheets-update-progress",
+      "name": "Google Sheets — Update Progress",
+      "parameters": {
+        "resource": "sheet",
+        "operation": "appendOrUpdate",
+        "documentId": "PASTE_YOUR_GOOGLE_SHEET_ID_HERE",
+        "sheetName": "Progress",
+        "options": {},
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": null,
+          "matchingColumns": [
+            "site"
+          ],
+          "schema": []
+        }
+      },
+      "position": [
+        2400,
+        620
+      ],
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4
+    },
+    {
+      "id": "set-run-summary",
+      "name": "Set — Run Summary",
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a-status",
+              "name": "status",
+              "type": "string",
+              "value": "completed"
+            },
+            {
+              "id": "a-finished",
+              "name": "finishedAt",
+              "type": "string",
+              "value": "={{ $now.toISO() }}"
+            }
+          ]
+        },
+        "duplicateItem": false,
+        "includeOtherFields": true,
+        "mode": "manual",
+        "options": {}
+      },
+      "position": [
+        2640,
+        620
+      ],
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4
+    },
+    {
+      "id": "note-setup",
+      "name": "Note: Setup",
+      "parameters": {
+        "color": 4,
+        "content": "SETUP — 1) Import this file in n8n (Workflows > Import from File). 2) Create a Google Sheet with 3 tabs: Data (headers: site | url | title | price | detail_1 | detail_2 | scrapedAt), Progress (headers: site | nextListPage | lastRunAt | status), Errors (headers: site | url | error | failedAt). 3) Paste the sheet ID into every Google Sheets node (it says PASTE_YOUR_GOOGLE_SHEET_ID_HERE) and connect your Google Sheets OAuth2 credential on all 5 Google Sheets nodes. 4) Open 'Site Config — EDIT ME' and replace the 4 EXAMPLE sites with the real ones (URLs, selectors, fields). 5) Test with Manual Trigger first.",
+        "height": 160,
+        "width": 660
+      },
+      "position": [
+        240,
+        20
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "note-config",
+      "name": "Note: Config",
+      "parameters": {
+        "color": 5,
+        "content": "CONFIG — everything per-site lives in ONE place: the 'Site Config — EDIT ME' code node (base URL, list-page pattern with {page}, detail-link selector, field selectors, per-run caps, delay). No real websites are filled in — the 4 entries are clearly-labelled EXAMPLES. Fill in real selectors per site after checking that site's own HTML.",
+        "height": 120,
+        "width": 480
+      },
+      "position": [
+        720,
+        20
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    },
+    {
+      "id": "note-limits",
+      "name": "Note: Scale & Limits",
+      "parameters": {
+        "color": 6,
+        "content": "SCALE & LIMITS — 70,000 pages cannot be scraped in one run. This template does small resumable runs (5 list pages + up to 100 detail pages per site per run) and resumes from the Progress sheet. It does NOT handle login walls, CAPTCHAs, or JavaScript-rendered pages (those need a browser node/service). Polite by design: 2s delay between requests + a real User-Agent. Check each site's robots.txt before the first run.",
+        "height": 140,
+        "width": 660
+      },
+      "position": [
+        2160,
+        760
+      ],
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1
+    }
+  ],
+  "pinData": {
+    "Manual Trigger": [
+      {
+        "json": {
+          "note": "Sample trigger — the real settings live in the 'Site Config — EDIT ME' node. Edit it, then run."
+        }
+      }
+    ]
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
